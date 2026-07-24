@@ -38,21 +38,17 @@ const SVGS = {
 // ── Platform decorative corner art ──────────────────────────────────────────
 const DECOS = {
   Roblox: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <!-- Large cube back-right -->
-    <rect x="90" y="8" width="70" height="70" fill="#2a2a2a" rx="5" transform="rotate(15 125 43)" opacity="0.9"/>
-    <rect x="90" y="8" width="70" height="70" fill="none" stroke="#555" stroke-width="1" rx="5" transform="rotate(15 125 43)" opacity="0.6"/>
-    <rect x="104" y="21" width="42" height="42" fill="#1a1a1a" rx="3" transform="rotate(15 125 43)" opacity="0.9"/>
-    <!-- Medium cube mid -->
-    <rect x="130" y="90" width="52" height="52" fill="#222" rx="4" transform="rotate(-8 156 116)" opacity="0.8"/>
-    <rect x="130" y="90" width="52" height="52" fill="none" stroke="#444" stroke-width="1" rx="4" transform="rotate(-8 156 116)" opacity="0.5"/>
-    <rect x="143" y="103" width="26" height="26" fill="#111" rx="2" transform="rotate(-8 156 116)" opacity="0.9"/>
-    <!-- Small cube top-left scatter -->
-    <rect x="55" y="20" width="34" height="34" fill="#2e2e2e" rx="3" transform="rotate(25 72 37)" opacity="0.6"/>
-    <rect x="63" y="28" width="18" height="18" fill="#111" rx="2" transform="rotate(25 72 37)" opacity="0.8"/>
-    <!-- Tiny cube -->
-    <rect x="160" y="25" width="22" height="22" fill="#333" rx="2" transform="rotate(-12 171 36)" opacity="0.5"/>
-    <rect x="166" y="31" width="10" height="10" fill="#111" rx="1" transform="rotate(-12 171 36)" opacity="0.8"/>
-  </svg>`,
+  <rect x="95" y="5" width="75" height="75" fill="#1e1e2e" rx="6" transform="rotate(18 132 42)" opacity="0.95"/>
+  <rect x="95" y="5" width="75" height="75" fill="none" stroke="#444" stroke-width="1.2" rx="6" transform="rotate(18 132 42)"/>
+  <rect x="111" y="20" width="43" height="43" fill="#111" rx="3" transform="rotate(18 132 42)"/>
+  <rect x="135" y="95" width="55" height="55" fill="#1a1a2a" rx="5" transform="rotate(-10 162 122)" opacity="0.9"/>
+  <rect x="135" y="95" width="55" height="55" fill="none" stroke="#333" stroke-width="1" rx="5" transform="rotate(-10 162 122)"/>
+  <rect x="148" y="108" width="29" height="29" fill="#0d0d1a" rx="2" transform="rotate(-10 162 122)"/>
+  <rect x="50" y="15" width="38" height="38" fill="#181828" rx="4" transform="rotate(28 69 34)" opacity="0.85"/>
+  <rect x="59" y="24" width="20" height="20" fill="#0a0a18" rx="2" transform="rotate(28 69 34)"/>
+  <rect x="160" y="18" width="26" height="26" fill="#1c1c2c" rx="3" transform="rotate(-15 173 31)" opacity="0.7"/>
+  <rect x="167" y="25" width="12" height="12" fill="#0d0d1c" rx="1" transform="rotate(-15 173 31)"/>
+</svg>`,
   Discord: `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
     <ellipse cx="130" cy="60" rx="55" ry="65" fill="#5865F2" opacity="0.12"/>
     <path d="M70 30 C70 30 55 45 55 75 C55 90 60 102 60 115 C65 117 75 120 90 120 C105 120 115 117 120 115 C120 102 125 90 125 75 C125 45 110 30 90 30 Z" fill="#5865F2" opacity="0.25"/>
@@ -94,56 +90,60 @@ const DECOS = {
 
 // ── Theme configs ────────────────────────────────────────────────────────────
 const CFG = {
-  // Roblox: pure white/gray — matches the gray card in reference image
   Roblox: {
-    accent:     '#FFFFFF',
-    secondary:  '#CCCCCC',
-    bg:         '#07070e',
-    bgCard:     '#0c0c1c',
-    border:     '#1e1e30',
+    accent:     '#CCCCCC',
+    secondary:  '#999999',
+    bg:         '#0e0e18',
+    bgCard:     '#13131f',
+    border:     '#252535',
     glow:       '#888888',
     textMuted:  'rgba(180,180,210,0.5)',
-    numCols:    5,
+    numCols:    4,
+    outerBorder:'#252535',
   },
   Discord: {
     accent:     '#5865F2',
     secondary:  '#7289DA',
-    bg:         '#05050f',
-    bgCard:     '#090918',
-    border:     '#1a1a3a',
+    bg:         '#080814',
+    bgCard:     '#0d0d1e',
+    border:     '#1e1e3a',
     glow:       '#5865F2',
     textMuted:  'rgba(185,187,190,0.7)',
-    numCols:    3,
+    numCols:    4,
+    outerBorder:'#1e1e3a',
   },
   Instagram: {
     accent:     '#E1306C',
     secondary:  '#F77737',
-    bg:         '#0d060f',
-    bgCard:     '#120a14',
-    border:     '#3a0f2a',
+    bg:         '#100818',
+    bgCard:     '#160c1e',
+    border:     '#3a1040',
     glow:       '#C13584',
     textMuted:  'rgba(255,200,220,0.5)',
-    numCols:    3,
+    numCols:    4,
+    outerBorder:'#3a0f4a',
   },
   TikTok: {
     accent:     '#FF0050',
     secondary:  '#69C9D0',
-    bg:         '#0d0505',
-    bgCard:     '#120808',
-    border:     '#3a0f0f',
+    bg:         '#100008',
+    bgCard:     '#160010',
+    border:     '#3a0018',
     glow:       '#FF0050',
     textMuted:  'rgba(255,200,200,0.5)',
-    numCols:    3,
+    numCols:    4,
+    outerBorder:'#3a0020',
   },
   Snapchat: {
     accent:     '#FFFC00',
     secondary:  '#FFF59D',
-    bg:         '#0d0d00',
-    bgCard:     '#121200',
+    bg:         '#0e0e00',
+    bgCard:     '#141400',
     border:     '#3a3a00',
     glow:       '#FFFC00',
     textMuted:  'rgba(255,255,180,0.5)',
-    numCols:    3,
+    numCols:    4,
+    outerBorder:'#3a3a00',
   },
 };
 
@@ -198,17 +198,16 @@ function buildHTML(platform, names, timeStr, count, durationMs) {
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;900&family=Inter:wght@400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:18px}
+body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:0}
 
 .card{
   background:${cfg.bg};
-  border-radius:14px;
-  border:1.5px solid ${borderColor};
+  border-radius:0;
+  border:2px solid ${cfg.outerBorder || cfg.border};
   overflow:hidden;
   box-shadow:
-    0 0 0 1px ${cfg.accent}${isRoblox ? '10' : '15'},
-    0 0 50px ${cfg.glow}${isRoblox ? '10' : '18'},
-    0 24px 60px rgba(0,0,0,.9);
+    inset 0 0 60px ${cfg.glow}08,
+    0 0 40px ${cfg.glow}22;
   position:relative;
 }
 .card::after{
@@ -370,8 +369,10 @@ body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:1
 </style>
 </head><body>
 <div class="card">
-  <div class="cb cb-tl"></div><div class="cb cb-tr"></div>
-  <div class="cb cb-bl"></div><div class="cb cb-br"></div>
+  <div style="position:absolute;top:10px;left:10px;width:16px;height:16px;border-top:2px solid ${cfg.accent};border-left:2px solid ${cfg.accent};opacity:0.4;z-index:5"></div>
+<div style="position:absolute;top:10px;right:10px;width:16px;height:16px;border-top:2px solid ${cfg.accent};border-right:2px solid ${cfg.accent};opacity:0.4;z-index:5"></div>
+<div style="position:absolute;bottom:10px;left:10px;width:16px;height:16px;border-bottom:2px solid ${cfg.accent};border-left:2px solid ${cfg.accent};opacity:0.4;z-index:5"></div>
+<div style="position:absolute;bottom:10px;right:10px;width:16px;height:16px;border-bottom:2px solid ${cfg.accent};border-right:2px solid ${cfg.accent};opacity:0.4;z-index:5"></div>
   <div class="aline"></div>
 
   <!-- HEADER -->
