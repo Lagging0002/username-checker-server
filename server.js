@@ -10,8 +10,8 @@ app.use(express.json({ limit: '10mb' }));
 // ── Platform SVG logos ───────────────────────────────────────────────────────
 const SVGS = {
   Roblox: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <rect x="18" y="18" width="64" height="64" fill="white" rx="6"/>
-    <rect x="33" y="33" width="34" height="34" fill="#1a1a1a" rx="3"/>
+    <rect x="14" y="14" width="72" height="72" fill="white" rx="8"/>
+    <rect x="30" y="30" width="40" height="40" fill="#111" rx="4"/>
   </svg>`,
   Discord: `<svg viewBox="0 0 71 55" xmlns="http://www.w3.org/2000/svg">
     <path d="M60.1 4.9C55.6 2.8 50.7 1.3 45.7.4c-.6 1.1-1.3 2.6-1.8 3.8C38.2 3.4 32.7 3.4 27.4 4.2 26.9 3.1 26.2 1.6 25.6.5 20.3 1.3 15.4 2.8 10.9 4.9 1.6 18.7-1 32.1.3 45.4c6.1 4.5 11.9 7.2 17.7 9l2.1-3.5c-1.9-.7-3.8-1.6-5.5-2.7l1.3-1c10.6 5.1 22.1 5.1 32.6 0l1.3 1c-1.7 1-3.6 1.9-5.5 2.6l2.1 3.5c5.8-1.8 11.6-4.5 17.7-9C65.2 32.1 69.2 18.7 60.1 4.9zM23.7 37.3c-3.5 0-6.3-3.2-6.3-7.2s2.8-7.2 6.3-7.2 6.4 3.2 6.3 7.2c0 4-2.8 7.2-6.3 7.2zm23.6 0c-3.5 0-6.3-3.2-6.3-7.2s2.8-7.2 6.3-7.2 6.4 3.2 6.3 7.2c0 4-2.7 7.2-6.3 7.2z" fill="white"/>
@@ -35,23 +35,31 @@ const SVGS = {
   </svg>`,
 };
 
-// ── Platform 3D decorative corner SVGs ─────────────────────────────────────
+// ── Platform decorative corner art ──────────────────────────────────────────
 const DECOS = {
-  Roblox: `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-    <rect x="10" y="10" width="70" height="70" fill="none" stroke="#cccccc" stroke-width="2" rx="4" transform="rotate(12 45 45)" opacity="0.5"/>
-    <rect x="25" y="25" width="70" height="70" fill="#888" rx="4" transform="rotate(8 60 60)" opacity="0.35"/>
-    <rect x="80" y="80" width="60" height="60" fill="#aaa" rx="4" transform="rotate(-8 110 110)" opacity="0.4"/>
-    <rect x="100" y="20" width="50" height="50" fill="#666" rx="3" transform="rotate(20 125 45)" opacity="0.3"/>
-    <rect x="32" y="32" width="68" height="68" fill="none" stroke="#ffffff" stroke-width="1.5" rx="6" transform="rotate(8 60 60)" opacity="0.15"/>
+  Roblox: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Large cube back-right -->
+    <rect x="90" y="8" width="70" height="70" fill="#2a2a2a" rx="5" transform="rotate(15 125 43)" opacity="0.9"/>
+    <rect x="90" y="8" width="70" height="70" fill="none" stroke="#555" stroke-width="1" rx="5" transform="rotate(15 125 43)" opacity="0.6"/>
+    <rect x="104" y="21" width="42" height="42" fill="#1a1a1a" rx="3" transform="rotate(15 125 43)" opacity="0.9"/>
+    <!-- Medium cube mid -->
+    <rect x="130" y="90" width="52" height="52" fill="#222" rx="4" transform="rotate(-8 156 116)" opacity="0.8"/>
+    <rect x="130" y="90" width="52" height="52" fill="none" stroke="#444" stroke-width="1" rx="4" transform="rotate(-8 156 116)" opacity="0.5"/>
+    <rect x="143" y="103" width="26" height="26" fill="#111" rx="2" transform="rotate(-8 156 116)" opacity="0.9"/>
+    <!-- Small cube top-left scatter -->
+    <rect x="55" y="20" width="34" height="34" fill="#2e2e2e" rx="3" transform="rotate(25 72 37)" opacity="0.6"/>
+    <rect x="63" y="28" width="18" height="18" fill="#111" rx="2" transform="rotate(25 72 37)" opacity="0.8"/>
+    <!-- Tiny cube -->
+    <rect x="160" y="25" width="22" height="22" fill="#333" rx="2" transform="rotate(-12 171 36)" opacity="0.5"/>
+    <rect x="166" y="31" width="10" height="10" fill="#111" rx="1" transform="rotate(-12 171 36)" opacity="0.8"/>
   </svg>`,
   Discord: `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="130" cy="60" rx="55" ry="65" fill="#5865F2" opacity="0.15"/>
-    <path d="M70 30 C70 30 55 45 55 75 C55 90 60 102 60 115 C65 117 75 120 90 120 C105 120 115 117 120 115 C120 102 125 90 125 75 C125 45 110 30 90 30 Z" fill="#5865F2" opacity="0.3"/>
-    <circle cx="78" cy="85" r="9" fill="#23272A" opacity="0.8"/>
-    <circle cx="102" cy="85" r="9" fill="#23272A" opacity="0.8"/>
-    <path d="M75 105 Q90 115 105 105" stroke="#5865F2" fill="none" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
-    <circle cx="130" cy="35" r="8" fill="#5865F2" opacity="0.25"/>
-    <circle cx="150" cy="60" r="5" fill="#7289DA" opacity="0.2"/>
+    <ellipse cx="130" cy="60" rx="55" ry="65" fill="#5865F2" opacity="0.12"/>
+    <path d="M70 30 C70 30 55 45 55 75 C55 90 60 102 60 115 C65 117 75 120 90 120 C105 120 115 117 120 115 C120 102 125 90 125 75 C125 45 110 30 90 30 Z" fill="#5865F2" opacity="0.25"/>
+    <circle cx="78" cy="85" r="9" fill="#23272A" opacity="0.9"/>
+    <circle cx="102" cy="85" r="9" fill="#23272A" opacity="0.9"/>
+    <path d="M75 105 Q90 115 105 105" stroke="#5865F2" fill="none" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <circle cx="130" cy="30" r="8" fill="#5865F2" opacity="0.2"/>
   </svg>`,
   TikTok: `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
     <rect x="20" y="10" width="100" height="160" rx="18" fill="#111" stroke="#FF0050" stroke-width="1.5" opacity="0.5"/>
@@ -59,8 +67,6 @@ const DECOS = {
     <rect x="35" y="58" width="50" height="12" rx="4" fill="#69C9D0" opacity="0.6"/>
     <rect x="35" y="81" width="60" height="12" rx="4" fill="#FF0050" opacity="0.4"/>
     <rect x="35" y="104" width="40" height="12" rx="4" fill="#69C9D0" opacity="0.4"/>
-    <rect x="35" y="127" width="55" height="12" rx="4" fill="#FF0050" opacity="0.3"/>
-    <path d="M145 20 L165 45 M145 45 L165 20" stroke="#FF0050" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
     <circle cx="155" cy="80" r="12" fill="#FF0050" opacity="0.1" stroke="#FF0050" stroke-width="1.5"/>
     <path d="M151 80 L157 77 L157 83 Z" fill="#FF0050" opacity="0.5"/>
   </svg>`,
@@ -79,24 +85,66 @@ const DECOS = {
     <rect x="40" y="20" width="120" height="120" rx="28" fill="none" stroke="url(#ig-deco-ring)" stroke-width="2" opacity="0.5"/>
     <circle cx="100" cy="80" r="30" fill="none" stroke="url(#ig-deco-ring)" stroke-width="5" opacity="0.7"/>
     <circle cx="127" cy="53" r="8" fill="url(#ig-deco-ring)" opacity="0.7"/>
-    <circle cx="150" cy="150" r="18" fill="none" stroke="#E1306C" stroke-width="2" opacity="0.25"/>
-    <circle cx="20" cy="140" r="10" fill="none" stroke="#F77737" stroke-width="1.5" opacity="0.2"/>
   </svg>`,
   Snapchat: `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-    <path d="M90 20 C120 20 148 40 148 75 C148 92 142 106 142 120 C149 123 162 127 162 136 C162 144 153 147 145 148 C142 157 139 166 131 167 C126 168 121 163 112 162 C105 160 97 165 85 166 C73 165 65 160 58 162 C49 163 44 168 39 167 C31 166 28 157 25 148 C17 147 8 144 8 136 C8 127 21 123 28 120 C28 106 22 92 22 75 C22 40 60 20 90 20Z" fill="#FFFC00" opacity="0.25"/>
-    <path d="M90 25 C118 25 143 44 143 76 C143 92 137 105 137 118 C143 121 155 124 155 132 C155 139 147 142 140 143 C137 151 134 159 127 160 C122 161 118 157 110 156 C103 154 96 159 85 160 C74 159 67 154 60 156 C52 157 48 161 43 160 C36 159 33 151 30 143 C23 142 15 139 15 132 C15 124 27 121 33 118 C33 105 27 92 27 76 C27 44 62 25 90 25Z" fill="none" stroke="#FFFC00" stroke-width="2" opacity="0.5"/>
-    <circle cx="155" cy="30" r="10" fill="#FFFC00" opacity="0.12"/>
-    <circle cx="20" cy="50" r="6" fill="#FFFC00" opacity="0.1"/>
+    <path d="M90 20 C120 20 148 40 148 75 C148 92 142 106 142 120 C149 123 162 127 162 136 C162 144 153 147 145 148 C142 157 139 166 131 167 C126 168 121 163 112 162 C105 160 97 165 85 166 C73 165 65 160 58 162 C49 163 44 168 39 167 C31 166 28 157 25 148 C17 147 8 144 8 136 C8 127 21 123 28 120 C28 106 22 92 22 75 C22 40 60 20 90 20Z" fill="#FFFC00" opacity="0.2"/>
+    <path d="M90 25 C118 25 143 44 143 76 C143 92 137 105 137 118 C143 121 155 124 155 132 C155 139 147 142 140 143 C137 151 134 159 127 160 C122 161 118 157 110 156 C103 154 96 159 85 160 C74 159 67 154 60 156 C52 157 48 161 43 160 C36 159 33 151 30 143 C23 142 15 139 15 132 C15 124 27 121 33 118 C33 105 27 92 27 76 C27 44 62 25 90 25Z" fill="none" stroke="#FFFC00" stroke-width="2" opacity="0.4"/>
   </svg>`,
 };
 
-// ── Platform theme configs ───────────────────────────────────────────────────
+// ── Theme configs ────────────────────────────────────────────────────────────
 const CFG = {
-  Roblox:    { accent:'#7CFC00', secondary:'#00ff88', bg:'#060d06', bgCard:'#0a120a', border:'#1a2e1a', glow:'#00FF41', textMuted:'rgba(255,255,255,0.45)' },
-  Discord:   { accent:'#5865F2', secondary:'#7289DA', bg:'#05050f', bgCard:'#090918', border:'#1a1a3a', glow:'#5865F2', textMuted:'rgba(185,187,190,0.7)' },
-  Instagram: { accent:'#E1306C', secondary:'#F77737', bg:'#0d060f', bgCard:'#120a14', border:'#3a0f2a', glow:'#C13584', textMuted:'rgba(255,200,220,0.5)' },
-  TikTok:    { accent:'#FF0050', secondary:'#69C9D0', bg:'#0d0505', bgCard:'#120808', border:'#3a0f0f', glow:'#FF0050', textMuted:'rgba(255,200,200,0.5)' },
-  Snapchat:  { accent:'#FFFC00', secondary:'#FFF59D', bg:'#0d0d00', bgCard:'#121200', border:'#3a3a00', glow:'#FFFC00', textMuted:'rgba(255,255,180,0.5)' },
+  // Roblox: pure white/gray — matches the gray card in reference image
+  Roblox: {
+    accent:     '#FFFFFF',
+    secondary:  '#CCCCCC',
+    bg:         '#07070e',
+    bgCard:     '#0c0c1c',
+    border:     '#1e1e30',
+    glow:       '#888888',
+    textMuted:  'rgba(180,180,210,0.5)',
+    numCols:    5,
+  },
+  Discord: {
+    accent:     '#5865F2',
+    secondary:  '#7289DA',
+    bg:         '#05050f',
+    bgCard:     '#090918',
+    border:     '#1a1a3a',
+    glow:       '#5865F2',
+    textMuted:  'rgba(185,187,190,0.7)',
+    numCols:    3,
+  },
+  Instagram: {
+    accent:     '#E1306C',
+    secondary:  '#F77737',
+    bg:         '#0d060f',
+    bgCard:     '#120a14',
+    border:     '#3a0f2a',
+    glow:       '#C13584',
+    textMuted:  'rgba(255,200,220,0.5)',
+    numCols:    3,
+  },
+  TikTok: {
+    accent:     '#FF0050',
+    secondary:  '#69C9D0',
+    bg:         '#0d0505',
+    bgCard:     '#120808',
+    border:     '#3a0f0f',
+    glow:       '#FF0050',
+    textMuted:  'rgba(255,200,200,0.5)',
+    numCols:    3,
+  },
+  Snapchat: {
+    accent:     '#FFFC00',
+    secondary:  '#FFF59D',
+    bg:         '#0d0d00',
+    bgCard:     '#121200',
+    border:     '#3a3a00',
+    glow:       '#FFFC00',
+    textMuted:  'rgba(255,255,180,0.5)',
+    numCols:    3,
+  },
 };
 
 function genScanId() {
@@ -104,34 +152,46 @@ function genScanId() {
 }
 
 function buildHTML(platform, names, timeStr, count, durationMs) {
-  const cfg   = CFG[platform]   || CFG.Roblox;
-  const svg   = SVGS[platform]  || SVGS.Roblox;
-  const deco  = DECOS[platform] || DECOS.Roblox;
+  const cfg    = CFG[platform]  || CFG.Roblox;
+  const svg    = SVGS[platform] || SVGS.Roblox;
+  const deco   = DECOS[platform]|| DECOS.Roblox;
   const scanId = genScanId();
+  const isRoblox = platform === 'Roblox';
 
-  const parts   = timeStr.split(' - ');
-  const timeDisp = parts[0] || timeStr;
+  const parts    = (timeStr || '').split(' - ');
   const dateDisp = parts[1] || timeStr;
-  const dur = durationMs ? (durationMs / 1000).toFixed(3) + 's' : '0.312s';
+  const dur      = durationMs ? (durationMs / 1000).toFixed(3) + 's' : '0.312s';
 
-  // 3-column grid
-  const third  = Math.ceil(names.length / 3);
-  const col1   = names.slice(0, third);
-  const col2   = names.slice(third, third * 2);
-  const col3   = names.slice(third * 2);
+  // Split into N columns
+  const numCols = cfg.numCols || 3;
+  const colSize = Math.ceil(names.length / numCols);
+  const columns = [];
+  for (let i = 0; i < numCols; i++) {
+    columns.push(names.slice(i * colSize, (i + 1) * colSize));
+  }
 
-  const nameItem = (n) => `
-    <div class="ni">
-      <svg class="ni-check" viewBox="0 0 20 20" fill="none">
-        <circle cx="10" cy="10" r="9" fill="${cfg.accent}22" stroke="${cfg.accent}" stroke-width="1.5"/>
-        <path d="M6 10l3 3 5-6" stroke="${cfg.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>${n}</span>
-    </div>`;
+  // Name item — bullet dot for Roblox, checkmark circle for others
+  const nameItem = isRoblox
+    ? (n) => `<div class="ni"><span class="ni-dot"></span><span>${n}</span></div>`
+    : (n) => `<div class="ni">
+        <svg class="ni-check" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" fill="${cfg.accent}22" stroke="${cfg.accent}" stroke-width="1.5"/>
+          <path d="M6 10l3 3 5-6" stroke="${cfg.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>${n}</span>
+      </div>`;
 
   const col = (arr) => arr.length
     ? `<div class="ncol">${arr.map(nameItem).join('')}</div>`
     : '';
+
+  // Roblox-specific glow: very subtle white, no colour
+  const glowOpacity   = isRoblox ? '0.06' : '0.18';
+  const glowOpacity2  = isRoblox ? '0.03' : '0.08';
+  const borderColor   = isRoblox ? 'rgba(255,255,255,0.12)' : cfg.border;
+  const alineGradient = isRoblox
+    ? `linear-gradient(90deg,transparent,rgba(255,255,255,0.35),rgba(200,200,200,0.2),rgba(255,255,255,0.35),transparent)`
+    : `linear-gradient(90deg,transparent,${cfg.accent},${cfg.secondary},${cfg.accent},transparent)`;
 
   return `<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
@@ -143,151 +203,170 @@ body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:1
 .card{
   background:${cfg.bg};
   border-radius:14px;
-  border:1.5px solid ${cfg.border};
+  border:1.5px solid ${borderColor};
   overflow:hidden;
-  box-shadow:0 0 0 1px ${cfg.accent}15,0 0 50px ${cfg.glow}18,0 0 100px ${cfg.glow}08,0 24px 60px rgba(0,0,0,.9);
+  box-shadow:
+    0 0 0 1px ${cfg.accent}${isRoblox ? '10' : '15'},
+    0 0 50px ${cfg.glow}${isRoblox ? '10' : '18'},
+    0 24px 60px rgba(0,0,0,.9);
   position:relative;
 }
 .card::after{
   content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.007) 3px,rgba(255,255,255,.007) 4px);
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.006) 3px,rgba(255,255,255,.006) 4px);
   pointer-events:none;z-index:0;
 }
 
-/* ── TOP ACCENT LINE ── */
-.aline{height:3px;background:linear-gradient(90deg,transparent,${cfg.accent},${cfg.secondary},${cfg.accent},transparent);opacity:.9}
-.aline-b{height:2px;background:linear-gradient(90deg,transparent,${cfg.accent}55,${cfg.secondary}55,transparent)}
+.aline{height:2px;background:${alineGradient};opacity:${isRoblox ? '0.6' : '0.9'}}
+.aline-b{height:1px;background:${alineGradient};opacity:${isRoblox ? '0.3' : '0.5'}}
 
-/* ── CORNER BRACKETS ── */
-.cb{position:absolute;width:14px;height:14px;border-color:${cfg.accent};border-style:solid;opacity:.55;z-index:5}
+/* Corner brackets */
+.cb{position:absolute;width:14px;height:14px;border-color:${cfg.accent};border-style:solid;opacity:${isRoblox ? '0.3' : '0.55'};z-index:5}
 .cb-tl{top:10px;left:10px;border-width:2px 0 0 2px}
 .cb-tr{top:10px;right:10px;border-width:2px 2px 0 0}
 .cb-bl{bottom:10px;left:10px;border-width:0 0 2px 2px}
 .cb-br{bottom:10px;right:10px;border-width:0 2px 2px 0}
 
-/* ── HEADER ── */
+/* Header */
 .hdr{
-  position:relative;padding:26px 24px 22px;
-  background:linear-gradient(135deg,${cfg.bg} 0%,${cfg.bgCard} 45%,${cfg.accent}07 100%);
-  border-bottom:1px solid ${cfg.border};overflow:hidden;min-height:145px;
+  position:relative;padding:22px 22px 18px;
+  background:linear-gradient(135deg,${cfg.bg} 0%,${cfg.bgCard} 50%,${cfg.accent}05 100%);
+  border-bottom:1px solid ${borderColor};
+  overflow:hidden;min-height:130px;
 }
 .hdr-glow{
-  position:absolute;top:-80px;right:-80px;
-  width:320px;height:320px;
-  background:radial-gradient(circle,${cfg.glow}22 0%,transparent 65%);
+  position:absolute;top:-60px;right:-60px;
+  width:280px;height:280px;
+  background:radial-gradient(circle,${cfg.glow}${isRoblox ? '0a' : '20'} 0%,transparent 65%);
   pointer-events:none;
 }
-.hdr-deco{position:absolute;top:-10px;right:-10px;width:200px;height:200px;opacity:.4;pointer-events:none}
-.hdr-inner{position:relative;z-index:2;display:flex;align-items:flex-start;gap:16px}
+.hdr-deco{position:absolute;top:-8px;right:-8px;width:210px;height:210px;opacity:${isRoblox ? '0.7' : '0.4'};pointer-events:none}
+.hdr-inner{position:relative;z-index:2;display:flex;align-items:flex-start;gap:15px}
 
 .logo-box{
-  width:68px;height:68px;border-radius:16px;
-  background:${cfg.accent}18;border:1.5px solid ${cfg.accent}44;
-  display:flex;align-items:center;justify-content:center;padding:13px;flex-shrink:0;
-  box-shadow:0 0 25px ${cfg.glow}35,inset 0 1px 0 rgba(255,255,255,.1);
+  width:64px;height:64px;border-radius:14px;
+  background:${isRoblox ? 'rgba(255,255,255,0.06)' : cfg.accent + '18'};
+  border:1.5px solid ${isRoblox ? 'rgba(255,255,255,0.2)' : cfg.accent + '44'};
+  display:flex;align-items:center;justify-content:center;padding:12px;flex-shrink:0;
+  box-shadow:${isRoblox ? '0 0 20px rgba(255,255,255,0.08)' : '0 0 25px ' + cfg.glow + '35'};
 }
-.logo-box svg{width:42px;height:42px}
+.logo-box svg{width:40px;height:40px}
 
-.hdr-txt{flex:1}
+.hdr-txt{flex:1;min-width:0}
 .plat-name{
-  font-family:'Orbitron',monospace;font-size:30px;font-weight:900;
+  font-family:'Orbitron',monospace;font-size:28px;font-weight:900;
   color:#fff;letter-spacing:2px;line-height:1;
-  text-shadow:0 0 25px ${cfg.glow}77;margin-bottom:2px;
+  text-shadow:${isRoblox ? 'none' : '0 0 25px ' + cfg.glow + '77'};
+  margin-bottom:2px;
 }
 .hdr-sub{
-  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;
-  color:${cfg.accent};letter-spacing:3px;text-transform:uppercase;
-  margin-bottom:10px;text-shadow:0 0 12px ${cfg.glow}99;
+  font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;
+  color:${isRoblox ? 'rgba(200,200,220,0.6)' : cfg.accent};
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:9px;
 }
-.hdr-desc{font-size:13px;color:${cfg.textMuted};line-height:1.55}
-.hdr-desc .hl{color:${cfg.accent};font-weight:600}
+.hdr-desc{font-size:12.5px;color:${cfg.textMuted};line-height:1.55}
+.hdr-desc .hl{color:${isRoblox ? '#FFFFFF' : cfg.accent};font-weight:700}
 
 .count-badge{
   flex-shrink:0;display:flex;flex-direction:column;align-items:center;
   justify-content:center;text-align:center;
-  background:${cfg.accent}12;border:1.5px solid ${cfg.accent}44;
-  border-radius:14px;padding:14px 18px;min-width:115px;
-  box-shadow:0 0 25px ${cfg.glow}22,inset 0 1px 0 rgba(255,255,255,.05);
+  background:${isRoblox ? 'rgba(255,255,255,0.05)' : cfg.accent + '12'};
+  border:1.5px solid ${isRoblox ? 'rgba(255,255,255,0.18)' : cfg.accent + '44'};
+  border-radius:12px;padding:12px 16px;min-width:108px;
+  box-shadow:${isRoblox ? '0 0 15px rgba(255,255,255,0.05)' : '0 0 25px ' + cfg.glow + '22'};
 }
-.cb-ring{width:40px;height:40px;margin:0 auto 8px}
+.cb-ring{width:36px;height:36px;margin:0 auto 7px}
 .cb-num{
-  font-family:'Orbitron',monospace;font-size:34px;font-weight:900;
-  color:${cfg.accent};line-height:1;text-shadow:0 0 25px ${cfg.glow}99;
+  font-family:'Orbitron',monospace;font-size:32px;font-weight:900;
+  color:${cfg.accent};line-height:1;
+  text-shadow:${isRoblox ? 'none' : '0 0 25px ' + cfg.glow + '99'};
 }
 .cb-lbl{
-  font-size:9px;font-weight:700;letter-spacing:1.5px;
-  color:${cfg.accent};text-transform:uppercase;opacity:.8;
-  margin-top:5px;line-height:1.3;
+  font-size:8px;font-weight:700;letter-spacing:1.5px;
+  color:${isRoblox ? 'rgba(200,200,220,0.6)' : cfg.accent};
+  text-transform:uppercase;opacity:0.8;margin-top:4px;line-height:1.3;
 }
 
-/* ── SECTION ── */
+/* Sections */
 .sec{
-  margin:14px 18px;
-  background:${cfg.bgCard};border:1px solid ${cfg.border};
+  margin:12px 16px;
+  background:${cfg.bgCard};border:1px solid ${borderColor};
   border-radius:10px;overflow:hidden;
 }
 .sec-hdr{
-  display:flex;align-items:center;gap:10px;
-  padding:11px 15px;border-bottom:1px solid ${cfg.border};
+  display:flex;align-items:center;gap:9px;
+  padding:10px 14px;border-bottom:1px solid ${borderColor};
   background:rgba(255,255,255,.02);
 }
-.sec-hdr-ico{width:17px;height:17px;flex-shrink:0}
+.sec-hdr-ico{width:16px;height:16px;flex-shrink:0}
 .sec-hdr-txt{
-  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
-  letter-spacing:2.5px;color:rgba(255,255,255,.45);text-transform:uppercase;flex:1;
+  font-family:'Rajdhani',sans-serif;font-size:10.5px;font-weight:700;
+  letter-spacing:2.5px;color:rgba(255,255,255,.4);text-transform:uppercase;flex:1;
 }
-.sec-hdr-dots{color:${cfg.accent};font-size:13px;letter-spacing:2px;opacity:.5}
+.sec-hdr-dots{color:${cfg.accent};font-size:12px;letter-spacing:2px;opacity:.45}
 .avail-badge{
-  display:flex;align-items:center;gap:5px;
-  background:${cfg.accent}15;border:1px solid ${cfg.accent}40;
-  border-radius:20px;padding:3px 10px;
-  font-size:9px;font-weight:700;color:${cfg.accent};
-  letter-spacing:1px;text-transform:uppercase;margin-left:8px;
+  display:flex;align-items:center;gap:4px;
+  background:${isRoblox ? 'rgba(255,255,255,0.08)' : cfg.accent + '15'};
+  border:1px solid ${isRoblox ? 'rgba(255,255,255,0.2)' : cfg.accent + '40'};
+  border-radius:20px;padding:3px 9px;
+  font-size:8.5px;font-weight:700;color:${cfg.accent};
+  letter-spacing:1px;text-transform:uppercase;margin-left:6px;
 }
 .avail-dot{
-  width:6px;height:6px;border-radius:50%;
-  background:${cfg.accent};box-shadow:0 0 6px ${cfg.glow};
+  width:5px;height:5px;border-radius:50%;
+  background:${cfg.accent};
+  box-shadow:${isRoblox ? 'none' : '0 0 5px ' + cfg.glow};
 }
 
-/* ── SUMMARY ROWS ── */
+/* Summary rows */
 .sr{
-  display:flex;align-items:center;padding:10px 15px;
-  border-bottom:1px solid ${cfg.border}66;gap:11px;
+  display:flex;align-items:center;padding:9px 14px;
+  border-bottom:1px solid ${borderColor}66;gap:10px;
 }
 .sr:last-child{border-bottom:none}
-.sr-ico{width:15px;height:15px;flex-shrink:0;opacity:.55}
-.sr-lbl{font-size:13px;color:rgba(255,255,255,.4);font-weight:500;width:88px;flex-shrink:0}
+.sr-ico{width:14px;height:14px;flex-shrink:0;opacity:.5}
+.sr-lbl{font-size:12.5px;color:rgba(255,255,255,.38);font-weight:500;width:82px;flex-shrink:0}
 .sr-val{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:${cfg.accent};letter-spacing:.5px}
 
-/* ── NAMES ── */
-.ngrid{padding:13px;display:flex;gap:9px}
-.ncol{flex:1;display:flex;flex-direction:column;gap:4px}
+/* Name grid */
+.ngrid{padding:10px 11px;display:flex;gap:6px}
+.ncol{flex:1;display:flex;flex-direction:column;gap:3px}
+
+/* Roblox bullet style */
 .ni{
-  display:flex;align-items:center;gap:7px;
-  padding:5px 9px;border-radius:6px;
-  background:rgba(255,255,255,.028);
-  border:1px solid ${cfg.border}77;
+  display:flex;align-items:center;gap:6px;
+  padding:${isRoblox ? '4px 8px' : '5px 8px'};
+  border-radius:5px;
+  background:rgba(255,255,255,.025);
+  border:1px solid ${isRoblox ? 'rgba(255,255,255,0.06)' : borderColor + '77'};
 }
-.ni-check{width:14px;height:14px;flex-shrink:0}
+.ni-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:${cfg.accent};flex-shrink:0;
+  opacity:${isRoblox ? '0.7' : '1'};
+}
+.ni-check{width:13px;height:13px;flex-shrink:0}
 .ni span{
-  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:500;
-  color:rgba(255,255,255,.83);letter-spacing:.4px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:${isRoblox ? '12.5px' : '13px'};
+  font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.3px;
 }
 
-/* ── FOOTER ── */
+/* Footer */
 .ftr{
-  background:rgba(0,0,0,.45);border-top:1px solid ${cfg.border};
-  padding:13px 18px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
+  background:rgba(0,0,0,.4);border-top:1px solid ${borderColor};
+  padding:11px 16px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
 }
 .fi{
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  padding:0 10px;border-right:1px solid ${cfg.border};text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:0 8px;border-right:1px solid ${borderColor};text-align:center;
 }
 .fi:last-child{border-right:none}
-.fi-top{display:flex;align-items:center;gap:5px}
-.fi-ico{width:13px;height:13px;opacity:.45}
-.fi-lbl{font-size:8.5px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.28);text-transform:uppercase}
-.fi-val{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:${cfg.accent};letter-spacing:.8px}
+.fi-top{display:flex;align-items:center;gap:4px}
+.fi-ico{width:12px;height:12px;opacity:.4}
+.fi-lbl{font-size:8px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.25);text-transform:uppercase}
+.fi-val{font-family:'Rajdhani',sans-serif;font-size:12.5px;font-weight:700;color:${cfg.accent};letter-spacing:.8px}
 </style>
 </head><body>
 <div class="card">
@@ -310,9 +389,9 @@ body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:1
         </div>
       </div>
       <div class="count-badge">
-        <svg class="cb-ring" viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="19" fill="${cfg.accent}20" stroke="${cfg.accent}" stroke-width="2.5"/>
-          <path d="M13 22l6 6 12-12" stroke="${cfg.accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg class="cb-ring" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17" fill="${cfg.accent}${isRoblox ? '10' : '18'}" stroke="${cfg.accent}" stroke-width="2"/>
+          <path d="M12 20l5 5 11-10" stroke="${cfg.accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="cb-num">${count}</div>
         <div class="cb-lbl">AVAILABLE<br>USERNAMES</div>
@@ -324,7 +403,7 @@ body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:1
   <div class="sec">
     <div class="sec-hdr">
       <svg class="sec-hdr-ico" viewBox="0 0 24 24" fill="none">
-        <rect x="5" y="3" width="14" height="18" rx="2" stroke="${cfg.accent}" stroke-width="1.5" fill="${cfg.accent}18"/>
+        <rect x="5" y="3" width="14" height="18" rx="2" stroke="${cfg.accent}" stroke-width="1.5" fill="${cfg.accent}15"/>
         <line x1="9" y1="8" x2="15" y2="8" stroke="${cfg.accent}" stroke-width="1.5" stroke-linecap="round"/>
         <line x1="9" y1="12" x2="13" y2="12" stroke="${cfg.accent}" stroke-width="1.5" stroke-linecap="round"/>
         <line x1="9" y1="16" x2="15" y2="16" stroke="${cfg.accent}" stroke-width="1.5" stroke-linecap="round"/>
@@ -376,9 +455,7 @@ body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:1
       </div>
     </div>
     <div class="ngrid">
-      ${col(col1)}
-      ${col(col2)}
-      ${col(col3)}
+      ${columns.map(c => col(c)).join('')}
     </div>
   </div>
 
@@ -432,10 +509,10 @@ body{width:740px;background:transparent;font-family:'Inter',sans-serif;padding:1
 </body></html>`;
 }
 
-// ── Post image to Discord webhook ────────────────────────────────────────────
+// ── Post PNG to Discord webhook ──────────────────────────────────────────────
 function postToWebhook(webhookUrl, imageBuffer, content) {
   return new Promise((resolve, reject) => {
-    const boundary = '----UCBoundary' + Date.now().toString(16);
+    const boundary    = '----UCBoundary' + Date.now().toString(16);
     const payloadJson = JSON.stringify({ content: content || null });
 
     const pre  = Buffer.from([
@@ -450,11 +527,10 @@ function postToWebhook(webhookUrl, imageBuffer, content) {
       payloadJson, `--${boundary}--`, '',
     ].join('\r\n'), 'utf8');
 
-    const body    = Buffer.concat([pre, imageBuffer, post]);
-    const parsed  = new URL(webhookUrl);
-    const isHttps = parsed.protocol === 'https:';
+    const body   = Buffer.concat([pre, imageBuffer, post]);
+    const parsed = new URL(webhookUrl);
 
-    const req = (isHttps ? https : http).request({
+    const req = (parsed.protocol === 'https:' ? https : http).request({
       hostname: parsed.hostname,
       path:     parsed.pathname + parsed.search,
       method:   'POST',
@@ -473,12 +549,12 @@ function postToWebhook(webhookUrl, imageBuffer, content) {
   });
 }
 
-// ── Route ────────────────────────────────────────────────────────────────────
+// ── /generate ───────────────────────────────────────────────────────────────
 app.post('/generate', async (req, res) => {
   const { webhookUrl, platform, names, time, count, pingMessage, durationMs } = req.body;
 
   if (!webhookUrl || !Array.isArray(names) || names.length === 0) {
-    return res.status(400).json({ error: 'Missing required fields' });
+    return res.status(400).json({ error: 'Missing required fields: webhookUrl, names[]' });
   }
 
   let browser;
@@ -492,28 +568,29 @@ app.post('/generate', async (req, res) => {
 
     const page = await browser.newPage();
     const html = buildHTML(
-      platform  || 'Roblox',
+      platform   || 'Roblox',
       names,
-      time      || '',
-      count     || names.length,
+      time       || '',
+      count      || names.length,
       durationMs || null
     );
 
     await page.setContent(html, { waitUntil: 'networkidle0' });
 
-    // Auto-size to card height
     const cardH = await page.evaluate(() => {
       const card = document.querySelector('.card');
       return card ? card.scrollHeight + 40 : 1200;
     });
     await page.setViewport({ width: 740, height: cardH });
 
-    const shot = await page.screenshot({ type: 'png', fullPage: true });
+    const screenshot = await page.screenshot({ type: 'png', fullPage: true });
     await browser.close();
     browser = null;
 
-    await postToWebhook(webhookUrl, shot, pingMessage || null);
-    res.json({ success: true });
+    const result = await postToWebhook(webhookUrl, screenshot, pingMessage || null);
+    console.log(`[generate] platform=${platform} names=${names.length} discord=${result.status}`);
+
+    res.json({ success: true, discordStatus: result.status });
 
   } catch (err) {
     if (browser) await browser.close().catch(() => {});
@@ -522,7 +599,8 @@ app.post('/generate', async (req, res) => {
   }
 });
 
-app.get('/health', (_, res) => res.json({ ok: true }));
+// ── /health (keep-alive for UptimeRobot) ────────────────────────────────────
+app.get('/health', (_, res) => res.json({ ok: true, uptime: process.uptime() }));
 
 const PORT = process.env.PORT || 8080;
-app.listen(PORT, () => console.log(`Server on :${PORT}`));
+app.listen(PORT, () => console.log(`Username Checker image server on :${PORT}`));
